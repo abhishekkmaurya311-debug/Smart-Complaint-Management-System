@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Smart Complaint Management System</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: #f4f6f9;
+            text-align: center;
+        }
+
+        h2{
+            color: #333;
+        }
+
+        form{
+            background: white;
+            padding: 15px;
+            margin: 20px auto;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input{
+            width: 90%;
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button{
+            padding: 8px 12px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .submit-btn{
+            background: #007bff;
+            color: white;
+        }
+
+        table{
+            margin: auto;
+            width: 95%;
+            background: white;
+            border-collapse: collapse;
+            box-shadow: 0 0 10px gray;
+        }
+
+        th, td{
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th{
+            background: #007bff;
+            color: white;
+        }
+
+        .pending{
+            color: red;
+            font-weight: bold;
+        }
+
+        .resolved{
+            color: green;
+            font-weight: bold;
+        }
+
+        .low{
+            color: green;
+            font-weight: bold;
+        }
+
+        .medium{
+            color: orange;
+            font-weight: bold;
+        }
+
+        .high{
+            color: red;
+            font-weight: bold;
+        }
+
+        .critical{
+            color: darkred;
+            font-weight: bold;
+        }
+
+        .btn-resolve{
+            background: green;
+            color: white;
+        }
+
+        .btn-delete{
+            background: red;
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h2>Smart Complaint Management System</h2>
+
+<!-- Complaint Form -->
+
+<form method="POST">
+
+    <input type="text"
+           name="name"
+           placeholder="Enter Name"
+           required>
+
+    <input type="text"
+           name="complaint"
+           placeholder="Enter Complaint"
+           required>
+
+    <button class="submit-btn" type="submit">
+        Submit Complaint
+    </button>
+
+</form>
+
+<!-- Search Form -->
+
+<form method="POST" action="/search">
+
+    <input type="text"
+           name="keyword"
+           placeholder="Search Complaint">
+
+    <button class="submit-btn" type="submit">
+        Search
+    </button>
+
+</form>
+
+<h3>Complaint Dashboard</h3>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Complaint</th>
+    <th>Category</th>
+    <th>Priority</th>
+    <th>Department</th>
+    <th>Status</th>
+    <th>Date</th>
+    <th>Action</th>
+</tr>
+
+{% for c in complaints %}
+
+<tr>
+
+    <td>{{ c[0] }}</td>
+
+    <td>{{ c[1] }}</td>
+
+    <td>{{ c[2] }}</td>
+
+    <td>{{ c[3] }}</td>
+
+    <td>
+
+        {% if c[4] == 'Low' %}
+            <span class="low">{{ c[4] }}</span>
+
+        {% elif c[4] == 'Medium' %}
+            <span class="medium">{{ c[4] }}</span>
+
+        {% elif c[4] == 'High' %}
+            <span class="high">{{ c[4] }}</span>
+
+        {% else %}
+            <span class="critical">{{ c[4] }}</span>
+
+        {% endif %}
+
+    </td>
+
+    <td>{{ c[5] }}</td>
+
+    <td>
+
+        {% if c[6] == 'Pending' %}
+            <span class="pending">Pending</span>
+
+        {% else %}
+            <span class="resolved">Resolved</span>
+
+        {% endif %}
+
+    </td>
+
+    <td>{{ c[7] }}</td>
+
+    <td>
+
+        <a href="/resolve/{{ c[0] }}">
+            <button class="btn-resolve">
+                Resolve
+            </button>
+        </a>
+
+        <a href="/delete/{{ c[0] }}">
+            <button class="btn-delete">
+                Delete
+            </button>
+        </a>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>
